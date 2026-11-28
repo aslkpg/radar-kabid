@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F2D5A">
+  <title>RADAR KABID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RADAR KABID">
+  <script src="./config.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Splash saat pertama dimuat -->
+  <div id="splash" class="splash"><div class="spin" role="status" aria-label="Memuat"></div></div>
+
+  <!-- LOGIN -->
+  <div id="vLogin" class="login-wrap" hidden>
+    <form id="frmLogin" class="login-card" autocomplete="off">
+      <div class="brand"><div class="logo"><i class="bi bi-bullseye"></i></div><div><b>RADAR KABID</b><small>KENDALI PRIBADI KEPALA BIDANG</small></div></div>
+      <h2 style="font-size:22px;line-height:30px;margin-bottom:16px">Masuk</h2>
+      <label class="f" for="inPass">Kata Sandi</label>
+      <div style="position:relative">
+        <input id="inPass" class="in" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required style="padding-right:44px">
+        <button type="button" class="icon-btn" data-act="lihatSandi" aria-label="Tampilkan atau sembunyikan kata sandi" style="position:absolute;right:2px;top:-1px;border:0;background:transparent"><i class="bi bi-eye"></i></button>
+      </div>
+      <div id="loginErr" class="err" role="alert" hidden></div>
+      <button id="btnLogin" class="btn pri" type="submit" style="width:100%;margin-top:16px">Masuk</button>
+      <p class="hint" style="text-align:center;margin-top:14px">Aplikasi pribadi. Data hanya terbuka dengan kata sandi.</p>
+    </form>
+  </div>
+
+  <!-- APLIKASI -->
+  <div id="vApp" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Menu utama">
+      <div class="brand"><div class="logo"><i class="bi bi-bullseye"></i></div><div><b>RADAR KABID</b><small>ESELON III COMMAND</small></div></div>
+      <div class="grp">Menu kendali utama</div>
+      <ul id="nav" class="nav"></ul>
+      <div class="side-foot">
+        <button data-act="keluar" aria-label="Keluar"><i class="bi bi-box-arrow-left"></i><span>Keluar</span></button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" data-act="tutupMenu" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" data-act="menu" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+        <div><div id="tbDate" class="bold"></div></div>
+        <span id="sync" class="sync"><i></i><span>Memuat…</span></span>
+        <div class="sp"></div>
+        <button class="icon-btn" id="btnPasang" data-act="pasang" aria-label="Pasang aplikasi" hidden><i class="bi bi-download"></i></button>
+        <button class="icon-btn" data-act="tema" aria-label="Ganti mode tampilan"><i class="bi bi-moon-stars"></i></button>
+        <div class="user"><div class="av"><i class="bi bi-person"></i></div><span>Kepala Bidang</span></div>
+      </header>
+      <main class="content" id="content">
+        <div id="banner"></div>
+        <section id="page" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <button class="fab" data-act="catatCepat"><i class="bi bi-plus-lg"></i> Catat Cepat</button>
+    <nav id="bnav" class="bottom-nav" aria-label="Navigasi cepat"></nav>
+  </div>
+
+  <div id="overlays"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="printArea"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
